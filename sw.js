@@ -6,7 +6,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET' || e.request.mode !== 'navigate' || u.origin !== self.location.origin) return
   const anahtar = u.origin + u.pathname
-  const ag = fetch(e.request).then(async r => {
+  const ag = fetch(e.request, { cache: 'no-cache' }).then(async r => {
     if (r.ok) await (await caches.open(AD)).put(anahtar, r.clone())
     return r
   })
